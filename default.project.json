@@ -1,0 +1,92 @@
+{
+  "name": "ExelFPS",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Remotes": {
+        "$className": "Folder",
+        "FireRequest": { "$className": "RemoteEvent" },
+        "FireEffect": { "$className": "RemoteEvent" }
+      }
+    },
+
+    "ServerScriptService": {
+      "$path": "src/ServerScriptService"
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayerScripts"
+      }
+    },
+
+    "StarterPack": {
+      "$className": "StarterPack",
+      "Blaster": {
+        "$className": "Tool",
+        "$properties": {
+          "RequiresHandle": true,
+          "CanBeDropped": false
+        },
+        "Handle": {
+          "$className": "Part",
+          "$properties": {
+            "Size": { "Vector3": [0.6, 0.6, 2.2] },
+            "Color": { "Color3": [0.05, 0.05, 0.05] },
+            "Material": "Metal",
+            "CanCollide": false
+          }
+        },
+        "LocalScript": {
+          "$path": "src/Blaster/LocalScript.client.lua"
+        }
+      }
+    },
+
+    "Workspace": {
+      "$className": "Workspace",
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Size": { "Vector3": [200, 1, 200] },
+          "Position": { "Vector3": [0, -0.5, 0] },
+          "Anchored": true,
+          "Material": "Grass",
+          "Color": { "Color3": [0.3, 0.55, 0.3] }
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Size": { "Vector3": [6, 1, 6] },
+          "Position": { "Vector3": [0, 0.5, 0] },
+          "Anchored": true,
+          "Neutral": true,
+          "Duration": 0
+        }
+      },
+      "TestDummy": {
+        "$className": "Model",
+        "Torso": {
+          "$className": "Part",
+          "$properties": {
+            "Size": { "Vector3": [2, 4, 1] },
+            "Position": { "Vector3": [10, 2.5, 10] },
+            "Anchored": true,
+            "Color": { "Color3": [0.8, 0.2, 0.2] }
+          }
+        },
+        "Humanoid": {
+          "$className": "Humanoid",
+          "$properties": {
+            "MaxHealth": 100,
+            "Health": 100
+          }
+        }
+      }
+    }
+  }
+}
