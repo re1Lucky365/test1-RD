@@ -45,3 +45,34 @@ humanoid.Died:Connect(function()
 	task.wait(RESPAWN_DELAY)
 	resetPieces()
 end)
+
+-- Floating health bar so hits are visible immediately, since this target has no other feedback.
+local topBlock = target:FindFirstChild("Block4")
+
+local billboard = Instance.new("BillboardGui")
+billboard.Name = "TargetHealthBar"
+billboard.Size = UDim2.new(0, 100, 0, 12)
+billboard.StudsOffset = Vector3.new(0, 2, 0)
+billboard.AlwaysOnTop = true
+billboard.Adornee = topBlock
+billboard.Parent = topBlock
+
+local barBackground = Instance.new("Frame")
+barBackground.Size = UDim2.new(1, 0, 1, 0)
+barBackground.BackgroundColor3 = Color3.new(0.15, 0.15, 0.15)
+barBackground.BorderSizePixel = 0
+barBackground.Parent = billboard
+
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(1, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.new(0.9, 0.2, 0.2)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBackground
+
+local function updateHealthBar()
+	local fraction = math.clamp(humanoid.Health / humanoid.MaxHealth, 0, 1)
+	barFill.Size = UDim2.new(fraction, 0, 1, 0)
+end
+
+humanoid.HealthChanged:Connect(updateHealthBar)
+updateHealthBar()
