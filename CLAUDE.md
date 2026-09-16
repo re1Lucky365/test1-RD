@@ -41,6 +41,14 @@ then connect from the Rojo Studio plugin. Full details in `README.md`.
   Rojo 7.4.4 has a bug where the `BrickColor` property wrapper produces a misleading
   "no project file was found" build error instead of a real one.
 
+## Subagents
+
+`.claude/agents/` defines three specialized subagents anyone's Claude Code session can
+delegate to (via the Agent tool, or by asking Claude to use them): `roblox-scripter` for
+Luau gameplay code, `roblox-builder` for `default.project.json`/map changes, and
+`roblox-qa` for reviewing changes before a PR (exploit checks, build verification). They
+encode the same conventions as this file plus the current Rojo `BrickColor` gotcha.
+
 ## Git workflow
 
 - `main` is always in a working state — don't commit anything that fails to `rojo build`.
